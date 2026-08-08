@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Dados Personalizado</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .contenedor-dados {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .dado {
+            width: 100px;
+            height: 100px;
+            background-color: white;
+            border: 3px solid #333;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+        }
+
+        /* Estilo para el dado rojo de 6 caras con textos */
+        .dado.rojo-texto {
+            background-color: #e74c3c;
+            border-color: #c0392b;
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            padding: 5px;
+            box-sizing: border-box;
+            word-break: break-word;
+        }
+
+        /* Estilo especial para el dado de 12 caras con tus imágenes */
+        .dado.especial {
+            width: 120px;
+            height: 120px;
+            border-color: #e74c3c;
+            background-color: #ffffff;
+            padding: 5px;
+            box-sizing: border-box;
+        }
+
+        .dado.especial img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .animar {
+            animation: girar 0.5s ease-in-out;
+        }
+
+        @keyframes girar {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.1); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background-color: #27ae60;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: #219653;
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Simulador de Dados</h1>
+
+    <div class="contenedor-dados">
+        <!-- Quedan 2 Dados Normales de Números -->
+        <div class="dado" id="dado1">1</div>
+        <div class="dado" id="dado2">1</div>
+        
+        <!-- Dado Rojo con la opción "Vara" integrada -->
+        <div class="dado rojo-texto" id="dadoRojoTexto">Paleta</div>
+        
+        <!-- 1 Dado Especial con tus 12 imágenes originales -->
+        <div class="dado especial" id="dadoEspecial">
+            <img id="imgEspecial" src="Foto 1.jpg" alt="Cara del dado">
+        </div>
+    </div>
+
+    <button onclick="lanzarDados()">Lanzar Dados</button>
+
+    <script>
+        // Lista corregida usando "Foto [Espacio] Número.jpg" para el dado de 12 caras
+        const imagenesDado12 = [
+            "Foto 1.jpg", "Foto 2.jpg", "Foto 3.jpg", "Foto 4.jpg", 
+            "Foto 5.jpg", "Foto 6.jpg", "Foto 7.jpg", "Foto 8.jpg", 
+            "Foto 9.jpg", "Foto 10.jpg", "Foto 11.jpg", "Foto 12.jpg"
+        ];
+
+        // Lista de textos definitiva actualizada para el dado rojo de 6 caras
+        const opcionesDadoRojo = [
+            "Paleta", 
+            "Mano", 
+            "Cepillo de baño", 
+            "Fusta", 
+            "Vara", 
+            "Cinturón"
+        ];
+
+        function lanzarDados() {
+            const dados = document.querySelectorAll('.dado');
+            
+            // Iniciar animación visual de giro en los 4 dados
+            dados.forEach(dado => {
+                dado.classList.add('animar');
+                setTimeout(() => dado.classList.remove('animar'), 500);
+            });
+
+            // Resultados aleatorios de los 2 dados tradicionales restantes (1 al 6)
+            document.getElementById('dado1').innerText = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dado2').innerText = Math.floor(Math.random() * 6) + 1;
+
+            // Resultado aleatorio para el dado rojo (1 al 6)
+            const indiceRojo = Math.floor(Math.random() * 6);
+            document.getElementById('dadoRojoTexto').innerText = opcionesDadoRojo[indiceRojo];
+
+            // Resultado aleatorio para el dado de 12 imágenes (1 al 12)
+            const indiceAleatorio = Math.floor(Math.random() * 12);
+            const rutaImagen = imagenesDado12[indiceAleatorio];
+            
+            document.getElementById('imgEspecial').src = encodeURI(rutaImagen);
+        }
+    </script>
+</body>
+</html>
